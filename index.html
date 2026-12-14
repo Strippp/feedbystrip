@@ -1358,7 +1358,7 @@ const _p18=panel;panel=function(){_p18();if(!T||mode!='creator')return;const it=
 /* ---------- 2. Simpan project di browser (IndexedDB, per perangkat/pengguna) ---------- */
 const pdb=new Promise(r=>{try{const q=indexedDB.open('stripictures_projects',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('p',{keyPath:'id'});d.createObjectStore('a',{keyPath:'k'})};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch(e){r(null)}});
 const ptx=(m,fn)=>pdb.then(d=>d?new Promise(r=>{try{const t=d.transaction(['p','a'],m),g=fn(t.objectStore('p'),t.objectStore('a'));t.oncomplete=()=>r(typeof g=='function'?g():true);t.onerror=t.onabort=()=>r(null)}catch(e){r(null)}}):null);
-const rng=id=>IDBKeyRange.bound(id+'|',id+'|￿'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rng=id=>IDBKeyRange.bound(id+'|',id+'| '),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let PID=null,GEN=0,lastSig='',prevSig='',busy=0,SAVEDA=new Set();
 const psv=E('button',{id:'psv',title:'Simpan project (Ctrl+S)',innerHTML:'<svg viewBox="0 0 24 24"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>'});Qs('#pn').after(psv);
 function flag(s){psv.classList.remove('dirty','ok','err');if(s=='dirty')psv.classList.add('dirty');if(s=='err')psv.classList.add('err');if(s=='ok'){psv.classList.add('ok');setTimeout(()=>psv.classList.remove('ok'),1400)}}
@@ -2435,4 +2435,34 @@ html body :is(.ltabs,.atabs) button{border-radius:0!important;border-width:0 0 1
 html body nav a{border:0!important}
 @media(max-width:700px){html body nav a.on{box-shadow:inset 0 1px 0 var(--gr)}}
 </style>
+<style id="ui38">
+#libf{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:10px 0 14px}
+html body #libf button{border:0;border-bottom:1px solid transparent;border-radius:0!important;background:none;box-shadow:none;transform:none!important;padding:8px 2px;color:var(--mut);font-weight:600}
+html body #libf button[aria-selected=true]{color:var(--gr);border-bottom-color:var(--gr)}
+#libf span{margin-left:6px;font-size:11px;font-variant-numeric:tabular-nums;opacity:.7}
+#libe{color:var(--mut);font-size:13px;padding:24px 0}
+html body #libf[hidden],#libe[hidden]{display:none}
+</style>
+<script>
+/* ===== Library: pisahkan template yang tampil dan yang disembunyikan (mode Creator) ===== */
+(function(){
+let F='show';
+const bar=E('div',{id:'libf',className:'cr',role:'tablist'}),empty=E('p',{id:'libe',hidden:true}),grid=Q('#grid');
+grid.before(bar,empty);
+const _lib=lib;
+lib=async function(){
+ await _lib();
+ const all=lib.cur||[],creator=mode=='creator';
+ bar.hidden=!creator;empty.hidden=true;if(!creator)return;
+ const hid=all.filter(isHid),shown=all.filter(r=>!isHid(r));
+ bar.replaceChildren(...[['show','Tampil',shown],['hide','Disembunyikan',hid],['all','Semua',all]].map(([k,label,list])=>{
+  const b=E('button',{textContent:label,onclick:()=>{F=k;lib()}},E('span',{textContent:list.length}));b.setAttribute('role','tab');b.setAttribute('aria-selected',F==k);return b}));
+ [...grid.children].forEach(c=>{const h=c.classList.contains('hidn');c.style.display=F=='all'||(F=='hide')==h?'':'none'});
+ /* tombol "Tampilkan semua" / "Sembunyikan semua" mengikuti tab yang aktif */
+ lib.cur=F=='all'?all:F=='hide'?hid:shown;
+ if(!lib.cur.length){empty.hidden=false;empty.textContent=F=='hide'?'Belum ada template yang disembunyikan di daftar ini.':'Tidak ada template di daftar ini.'}
+};
+Q('#q').oninput=()=>lib();Q('#cat').onchange=()=>lib();Q('#favf').onclick=()=>{favOnly=!favOnly;Q('#favf').classList.toggle('on',favOnly);lib()};
+})();
+</script>
 </body></html>
