@@ -1,9 +1,24 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P957ZDL9');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KG02XMDZ5P"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KG02XMDZ5P');
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14380f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Layout Feed">
 <title>Layout Feed by Stripictures</title>
-<link id="fav" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2314380f'/%3E%3Crect x='5' y='5' width='54' height='54' rx='11' fill='none' stroke='%23b4ec6e' stroke-width='2.5'/%3E%3Ctext x='32' y='41' font-family='Onest,Arial,sans-serif' font-size='22' font-weight='800' font-style='italic' text-anchor='middle' fill='%23b4ec6e'%3EStp.%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700;800&family=Montserrat:ital,wght@0,300..800;1,300..800&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Lora:ital,wght@0,400..700;1,400..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=DM+Serif+Display:ital@0;1&display=swap">
 <style>
 :root{--bg:#f4f2ee;--pn:#fbfaf8;--ink:#141414;--mut:#8a8680;--ln:#e3e0da;--ac:#141414;--ac2:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -278,6 +293,11 @@ dialog[open]:not(#pin):not(#edd){margin:auto 0 0;width:100vw!important;max-width
 </style><style id="fixbtn">.bgrp{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.bgrp button{flex:1 1 0;min-width:76px;width:auto;height:auto;min-height:34px;padding:7px 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.bgrp button .ico{flex:none}</style>
 <style id="cloudcss">.card.hidn{opacity:.55}.card .hdb{position:absolute;left:16px;top:16px;z-index:2;background:#14380f;color:#fff;font:600 10px Onest,sans-serif;padding:3px 9px;border-radius:99px;font-style:normal}</style>
 </head><body class="cl hm">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P957ZDL9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <header><span class="lgi">Stripictures</span><input id="pn" placeholder="Nama project"><span class="sp"></span>
 <div class="seg"><button data-m="creator">Creator</button><button data-m="client" class="on">Client</button></div>
 <button id="sv" class="cr">Save</button><button id="pvb">Preview</button><button id="ex" class="pri">Export</button></header>
@@ -588,7 +608,7 @@ function kb(e){if(!T)return;const c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase(),t
  if(it&&k.startsWith('arrow')){e.preventDefault();const d=e.shiftKey?50:10,dx=k=='arrowleft'?-d:k=='arrowright'?d:0,dy=k=='arrowup'?-d:k=='arrowdown'?d:0;if(it.locked||(mode=='client'&&!it.cl)){if(it.img){it.ox+=dx;it.oy+=dy}}else{it.x+=dx;it.y+=dy}push();draw()}}
 function setMode(m){mode=m;document.body.classList.toggle('cl',m=='client');document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.m==m));tool=null;toolUI();if(m=='client'&&['create','lib','set'].some(i=>Q('#'+i).classList.contains('on')))view('home');lib();panel();layers()}
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(b.dataset.m=='client')setMode('client');else if(mode!='creator'){Q('#pi').value='';Q('#pin').showModal();setTimeout(()=>Q('#pi').focus(),50)}});
-Q('#pok').onclick=()=>{if(Q('#pi').value.trim()==='696969'){Q('#pin').close();setMode('creator')}else toast('PIN salah')};
+Q('#pok').onclick=()=>{if(['696969','100100','505050'].includes(Q('#pi').value.trim())){Q('#pin').close();setMode('creator')}else toast('PIN salah')};
 const _v=view;view=function(v){if(v=='editor'&&mode=='client'&&!FEED.on){toast('Unggah foto dan pilih layout dulu');v='home'}_v(v);if(v=='pick')pickRender();if(v=='home')phRender()};
 const _o=open;open=function(r){FEED.on=0;document.body.classList.remove('feed');_o(r)};
 async function readP(f){const u=URL.createObjectURL(f),im=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});if(!im)return;const k=Math.min(1,3000/Math.max(im.width,im.height)),c=E('canvas',{width:im.width*k|0,height:im.height*k|0});c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);PA[uid()]=c.toDataURL('image/jpeg',.92)}
@@ -1185,19 +1205,8 @@ pnb.onclick=e=>{e.stopPropagation();B.classList.toggle('pnl')};
 document.addEventListener('pointerdown',e=>{if(B.classList.contains('pnl')&&!e.target.closest('aside,#pnb'))B.classList.remove('pnl')});
 const _v=view;view=function(v){B.classList.remove('pnl');_v(v)};
 if(matchMedia('(pointer:coarse)').matches){const p=document.querySelector('#dz p');if(p)p.innerHTML='Ketuk untuk memilih foto<br><small>Tanpa batas jumlah foto</small>'}
-(async()=>{try{await Promise.all([document.fonts.load('800 100px Onest'),document.fonts.load('700 100px Onest')])}catch(e){}
-try{const mk=S=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d');
-const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
-g.fillStyle='#14380f';rr(0,0,S,S,S*.24);g.fill();
-const i=S*.08;g.strokeStyle='#b4ec6e';g.lineWidth=S*.04;rr(i,i,S-2*i,S-2*i,S*.17);g.stroke();
-g.fillStyle='#b4ec6e';g.textAlign='center';g.textBaseline='alphabetic';
-let fs=S*.4;g.font='800 '+fs+'px Onest,sans-serif';const w=g.measureText('Stp.').width;fs=Math.min(fs*(S*.56/w),S*.46);g.font='800 '+fs+'px Onest,sans-serif';
-g.save();g.translate(S/2,S/2+fs*.35);g.transform(1,0,-.2,1,0,0);g.fillText('Stp.',0,0);g.restore();
-return c.toDataURL('image/png')};
-const ic=mk(192),fv=mk(64);
-const fi=document.getElementById('fav')||document.head.appendChild(document.createElement('link'));fi.rel='icon';fi.type='image/png';fi.href=fv;
-const m={name:'Layout Feed by Stripictures',short_name:'Layout Feed',display:'standalone',orientation:'portrait',start_url:location.href.split('#')[0],background_color:'#14380f',theme_color:'#14380f',icons:[{src:ic,sizes:'192x192',type:'image/png',purpose:'any maskable'}]};
-const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.append(l,a)}catch(e){}})();
+try{const c=document.createElement('canvas');c.width=c.height=192;const g=c.getContext('2d');g.fillStyle='#14380f';g.fillRect(0,0,192,192);g.fillStyle='#b4ec6e';g.font='700 120px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('S',96,102);const ic=c.toDataURL('image/png'),m={name:'Layout Feed by Stripictures',short_name:'Layout Feed',display:'standalone',orientation:'portrait',start_url:location.href.split('#')[0],background_color:'#14380f',theme_color:'#14380f',icons:[{src:ic,sizes:'192x192',type:'image/png',purpose:'any maskable'}]};
+const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));const a=document.createElement('link');a.rel='apple-touch-icon';a.href=ic;document.head.append(l,a)}catch(e){}
 })();
 </script>
 <style id="m16">
@@ -1370,7 +1379,7 @@ const _p18=panel;panel=function(){_p18();if(!T||mode!='creator')return;const it=
 /* ---------- 2. Simpan project di browser (IndexedDB, per perangkat/pengguna) ---------- */
 const pdb=new Promise(r=>{try{const q=indexedDB.open('stripictures_projects',1);q.onupgradeneeded=()=>{const d=q.result;d.createObjectStore('p',{keyPath:'id'});d.createObjectStore('a',{keyPath:'k'})};q.onsuccess=()=>r(q.result);q.onerror=()=>r(null);q.onblocked=()=>r(null)}catch(e){r(null)}});
 const ptx=(m,fn)=>pdb.then(d=>d?new Promise(r=>{try{const t=d.transaction(['p','a'],m),g=fn(t.objectStore('p'),t.objectStore('a'));t.oncomplete=()=>r(typeof g=='function'?g():true);t.onerror=t.onabort=()=>r(null)}catch(e){r(null)}}):null);
-const rng=id=>IDBKeyRange.bound(id+'|',id+'| '),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rng=id=>IDBKeyRange.bound(id+'|',id+'|￿'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let PID=null,GEN=0,lastSig='',prevSig='',busy=0,SAVEDA=new Set();
 const psv=E('button',{id:'psv',title:'Simpan project (Ctrl+S)',innerHTML:'<svg viewBox="0 0 24 24"><path d="M5 3h11l4 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>'});Qs('#pn').after(psv);
 function flag(s){psv.classList.remove('dirty','ok','err');if(s=='dirty')psv.classList.add('dirty');if(s=='err')psv.classList.add('err');if(s=='ok'){psv.classList.add('ok');setTimeout(()=>psv.classList.remove('ok'),1400)}}
